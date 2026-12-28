@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101b26" />
+    <title>Orbit — Create your workspace</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23101b26'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23d4f64a' stroke-width='2'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell" id="onboarding-shell">
+      <aside class="brand-panel" aria-label="Orbit introduction">
+        <a class="brand" href="#" aria-label="Orbit home">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span>
+          </span>
+          <span>orbit</span>
+        </a>
+
+        <div class="brand-copy">
+          <p class="eyebrow">WELCOME TO ORBIT</p>
+          <h1>Great work starts with a clear direction.</h1>
+          <p>Set up your workspace in a few quick steps, then bring your team together.</p>
+        </div>
+
+        <div class="orbit-art" aria-hidden="true">
+          <div class="orbit-ring orbit-ring-one"></div>
+          <div class="orbit-ring orbit-ring-two"></div>
+          <div class="planet"></div>
+          <div class="moon moon-one"></div>
+          <div class="moon moon-two"></div>
+        </div>
+
+        <p class="brand-footer">© 2026 Orbit Labs</p>
+      </aside>
+
+      <section class="form-panel" aria-labelledby="step-title">
+        <div class="topbar">
+          <a class="back-link" href="#" id="back-link" hidden>
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M12.5 15 7.5 10l5-5" />
+            </svg>
+            Back
+          </a>
+          <a class="login-link" href="#login" id="show-login">Sign in</a>
+          <p>Step <strong id="step-number">1</strong> of 3</p>
+        </div>
+
+        <div class="progress" aria-label="Setup progress">
+          <span class="progress-active"></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <form id="onboarding-form">
+          <p class="form-message" id="onboarding-message" role="alert"></p>
+          <section class="step active" data-step="1" aria-labelledby="step-title">
+            <div class="step-heading">
+              <p class="step-kicker">YOUR PROFILE</p>
+              <h2 id="step-title">What should we call you?</h2>
+              <p>We’ll personalize your Orbit workspace.</p>
+            </div>
+
+            <label class="field">
+              <span>Full name</span>
+              <input id="name" name="name" type="text" placeholder="e.g. Maya Chen" autocomplete="name" required />
+              <span class="field-error" id="name-error">Enter your name to continue</span>
+            </label>
+
+            <label class="field">
+              <span>Work email</span>
+              <input id="email" name="email" type="email" placeholder="maya@company.com" autocomplete="email" required />
+              <span class="field-error" id="email-error">Enter a valid work email</span>
+            </label>
+
+            <label class="field">
+              <span>Password</span>
+              <input id="password" name="password" type="password" placeholder="At least 12 characters" autocomplete="new-password" minlength="12" required />
+              <span class="field-error" id="password-error">Use at least 12 characters</span>
+            </label>
+
+            <label class="field">
+              <span>Admin setup code <small>(first account only)</small></span>
+              <input id="admin-token" name="admin-token" type="password" placeholder="Provided by your administrator" autocomplete="off" />
+            </label>
+
+            <button class="primary-button" type="button" data-next>
+              Continue
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="m7.5 5 5 5-5 5" />
+              </svg>
+            </button>
+          </section>
+
+          <section class="step" data-step="2" aria-labelledby="step-title">
+            <div class="step-heading">
+              <p class="step-kicker">YOUR ROLE</p>
+              <h2 id="step-title">How do you work?</h2>
+              <p>Choose the one that feels closest.</p>
+            </div>
+
+            <fieldset class="choice-grid">
+              <legend class="sr-only">Choose your role</legend>
+              <label class="choice-card">
+                <input type="radio" name="role" value="Founder" />
+                <span class="choice-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" /></svg>
+                </span>
+                <span>
+                  <strong>Founder</strong>
+                  <small>Build and lead a team</small>
+                </span>
+                <span class="radio-dot"></span>
+              </label>
+
+              <label class="choice-card">
+                <input type="radio" name="role" value="Designer" />
+                <span class="choice-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12M5 7v12h12" /></svg>
+                </span>
+                <span>
+                  <strong>Designer</strong>
+                  <small>Shape products and brands</small>
+                </span>
+                <span class="radio-dot"></span>
+              </label>
+
+              <label class="choice-card">
+                <input type="radio" name="role" value="Developer" />
+                <span class="choice-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14" /></svg>
+                </span>
+                <span>
+                  <strong>Developer</strong>
+                  <small>Plan and ship great software</small>
+                </span>
+                <span class="radio-dot"></span>
+              </label>
+
+              <label class="choice-card">
+                <input type="radio" name="role" value="Team lead" />
+                <span class="choice-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3" /><circle cx="17" cy="9" r="2" /><path d="M3 20c.5-4 2.2-6 5-6s4.5 2 5 6M14 14c3.5-.5 5.5 1.2 6 4.5" /></svg>
+                </span>
+                <span>
+                  <strong>Team lead</strong>
+                  <small>Keep work moving forward</small>
+                </span>
+                <span class="radio-dot"></span>
+              </label>
+            </fieldset>
+            <p class="choice-error" id="role-error">Choose a role to continue</p>
+
+            <button class="primary-button" type="button" data-next>
+              Continue
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="m7.5 5 5 5-5 5" />
+              </svg>
+            </button>
+          </section>
+
+          <section class="step" data-step="3" aria-labelledby="step-title">
+            <div class="step-heading">
+              <p class="step-kicker">YOUR GOAL</p>
+              <h2 id="step-title">What would you like to do first?</h2>
+              <p>We’ll tailor your starting point.</p>
+            </div>
+
+            <fieldset class="goal-list">
+              <legend class="sr-only">Choose a goal</legend>
+              <label class="goal-row">
+                <input type="radio" name="goal" value="Plan a project" />
+                <span class="goal-icon">01</span>
+                <span>
+                  <strong>Plan a project</strong>
+                  <small>Turn ideas into clear milestones</small>
+                </span>
+                <span class="radio-dot"></span>
+              </label>
+
+              <label class="goal-row">
+                <input type="radio" name="goal" value="Organize my team" />
+                <span class="goal-icon">02</span>
+                <span>
+                  <strong>Organize my team</strong>
+                  <small>Create a shared place to collaborate</small>
+                </span>
+                <span class="radio-dot"></span>
+              </label>
+
+              <label class="goal-row">
+                <input type="radio" name="goal" value="Track my work" />
+                <span class="goal-icon">03</span>
+                <span>
+                  <strong>Track my work</strong>
+                  <small>Stay focused on what matters</small>
+                </span>
+                <span class="radio-dot"></span>
+              </label>
+            </fieldset>
+            <p class="choice-error" id="goal-error">Choose a goal to continue</p>
+
+            <button class="primary-button" type="submit" id="create-button">
+              Create my workspace
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="m7.5 5 5 5-5 5" />
+              </svg>
+            </button>
+          </section>
+
+          <section class="step success-step" data-step="4" aria-labelledby="success-title">
+            <div class="success-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></svg>
+            </div>
+            <div class="step-heading">
+              <p class="step-kicker">YOU’RE ALL SET</p>
+              <h2 id="success-title">Welcome aboard, <span id="welcome-name">Maya</span>.</h2>
+              <p>Your Orbit workspace is ready for lift-off.</p>
+            </div>
+            <button class="primary-button" type="button" id="finish-button">
+              Open my workspace
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="m7.5 5 5 5-5 5" />
+              </svg>
+            </button>
+          </section>
+        </form>
+      </section>
+    </main>
+
+    <main class="auth-shell" id="login-shell" hidden>
+      <a class="brand auth-brand" href="#" aria-label="Orbit home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>orbit</span>
+      </a>
+      <section class="auth-card">
+        <p class="step-kicker">WELCOME BACK</p>
+        <h1>Sign in to Orbit</h1>
+        <p class="auth-subtitle">Pick up where your team left off.</p>
+        <form id="login-form">
+          <label class="field">
+            <span>Work email</span>
+            <input id="login-email" type="email" autocomplete="username" required />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input id="login-password" type="password" autocomplete="current-password" required />
+          </label>
+          <p class="form-message" id="login-message" role="alert"></p>
+          <button class="primary-button" type="submit">Sign in</button>
+        </form>
+        <button class="text-button" type="button" id="show-signup">Create an account</button>
+      </section>
+    </main>
+
+    <main class="dashboard" id="dashboard" hidden>
+      <aside class="dashboard-sidebar">
+        <a class="brand dashboard-brand" href="#" aria-label="Orbit home">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span>orbit</span>
+        </a>
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="dashboard-nav" aria-label="Workspace navigation">
+          <button class="nav-item active" type="button" data-view="overview"><span>◫</span> Overview</button>
+          <button class="nav-item" type="button" data-view="attendance"><span>◷</span> Attendance</button>
+          <button class="nav-item" type="button" data-view="payroll"><span>＄</span> Payroll</button>
+          <button class="nav-item admin-only" type="button" data-view="employees" hidden><span>♙</span> Employees</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="current-user">
+            <span class="avatar" id="user-avatar">O</span>
+            <span><strong id="sidebar-name">Orbit User</strong><small id="sidebar-role">Employee</small></span>
+          </div>
+          <button class="signout-button" id="signout-button" type="button">Sign out</button>
+        </div>
+      </aside>
+
+      <section class="dashboard-main">
+        <header class="dashboard-header">
+          <div>
+            <p class="step-kicker">WORKSPACE</p>
+            <h1 id="dashboard-title">Overview</h1>
+          </div>
+          <div class="header-date" id="header-date"></div>
+        </header>
+
+        <section class="dashboard-view active" data-panel="overview">
+          <div class="welcome-card">
+            <div>
+              <p class="step-kicker">YOUR DAY AT A GLANCE</p>
+              <h2>Good day, <span id="welcome-user">there</span>.</h2>
+              <p>Keep your day moving. Your attendance and payroll are right here.</p>
+            </div>
+            <div class="welcome-orbit" aria-hidden="true"><span></span></div>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span class="stat-label">ATTENDANCE TODAY</span>
+              <strong id="today-status">Not clocked in</strong>
+              <small id="today-clock">Start a session when you’re ready</small>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">MONTHLY PAY</span>
+              <strong id="monthly-pay">—</strong>
+              <small id="pay-status">Payroll status for this month</small>
+            </article>
+            <article class="stat-card admin-only" id="team-stat" hidden>
+              <span class="stat-label">TEAM MEMBERS</span>
+              <strong id="team-count">—</strong>
+              <small>Active employee accounts</small>
+            </article>
+          </div>
+          <div class="content-card">
+            <div class="card-heading">
+              <div><p class="step-kicker">QUICK ACTION</p><h2>Attendance session</h2></div>
+              <span class="status-pill" id="attendance-pill">OFF THE CLOCK</span>
+            </div>
+            <p class="card-copy">Clock in when you start work and clock out when you’re done.</p>
+            <button class="primary-button action-button" type="button" id="clock-button">Clock in</button>
+          </div>
+        </section>
+
+        <section class="dashboard-view" data-panel="attendance">
+          <div class="content-card">
+            <div class="card-heading">
+              <div><p class="step-kicker">TIME TRACKING</p><h2>Your attendance</h2></div>
+              <button class="secondary-button" type="button" data-refresh="attendance">Refresh</button>
+            </div>
+            <p class="card-copy">Attendance sessions for <span class="current-month"></span>.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>DATE</th><th>TIME IN</th><th>TIME OUT</th><th>DURATION</th></tr></thead>
+                <tbody id="attendance-rows"></tbody>
+              </table>
+              <p class="empty-state" id="attendance-empty" hidden>No attendance sessions recorded this month.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="dashboard-view" data-panel="payroll">
+          <div class="content-card">
+            <div class="card-heading">
+              <div><p class="step-kicker">PAY & COMPENSATION</p><h2>Monthly payroll</h2></div>
+              <label class="month-picker">Pay period <input type="month" id="payroll-month" /></label>
+            </div>
+            <p class="card-copy">Fixed monthly salary and payment status.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>EMPLOYEE</th><th>MONTHLY SALARY</th><th>STATUS</th><th class="admin-only" hidden>ACTION</th></tr></thead>
+                <tbody id="payroll-rows"></tbody>
+              </table>
+              <p class="empty-state" id="payroll-empty" hidden>No payroll information has been set up yet.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="dashboard-view" data-panel="employees">
+          <div class="content-card">
+            <div class="card-heading">
+              <div><p class="step-kicker">PEOPLE & ACCESS</p><h2>Employees</h2></div>
+              <button class="secondary-button" type="button" data-refresh="employees">Refresh</button>
+            </div>
+            <p class="card-copy">Set monthly salaries and see who is currently clocked in.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>EMPLOYEE</th><th>STATUS</th><th>MONTHLY SALARY</th><th>ACTION</th></tr></thead>
+                <tbody id="employee-rows"></tbody>
+              </table>
+              <p class="empty-state" id="employees-empty" hidden>No employee accounts yet.</p>
+            </div>
+          </div>
+        </section>
+        <p class="dashboard-message" id="dashboard-message" role="status"></p>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
